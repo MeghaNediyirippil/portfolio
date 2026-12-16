@@ -2,6 +2,7 @@ import { LuLayers } from 'react-icons/lu';
 import { projects } from '../data.js';
 import SectionHead from './SectionHead.jsx';
 import Thumb from './Thumb.jsx';
+import Point, { pointKey } from './Point.jsx';
 
 export default function Projects() {
   return (
@@ -20,10 +21,12 @@ export default function Projects() {
               <li key={p.title} className="card project">
                 <Thumb variant={p.thumb} />
                 <h3>{p.title}</h3>
+                <p className="project__kind">{p.kind}</p>
+                {p.metric && <p className="project__metric">{p.metric}</p>}
                 <p className="project__overview">{p.overview}</p>
                 <ul className="project__points">
                   {p.points.map((pt) => (
-                    <li key={pt.slice(0, 24)}>{pt}</li>
+                    <Point key={pointKey(pt)} value={pt} />
                   ))}
                 </ul>
                 <ul className="tags">

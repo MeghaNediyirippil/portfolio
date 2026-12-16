@@ -1,5 +1,5 @@
 import { LuSend, LuMail, LuPhone } from 'react-icons/lu';
-import { FaLinkedinIn } from 'react-icons/fa';
+import { FaLinkedinIn, FaGithub } from 'react-icons/fa';
 import { profile } from '../data.js';
 import EmailLink from './EmailLink.jsx';
 
@@ -28,6 +28,12 @@ export default function Contact() {
               <FaLinkedinIn />
               <a href={profile.linkedin} target="_blank" rel="noreferrer">
                 {profile.linkedinLabel}
+              </a>
+            </li>
+            <li>
+              <FaGithub />
+              <a href={profile.github} target="_blank" rel="noreferrer">
+                {profile.githubLabel}
               </a>
             </li>
           </ul>

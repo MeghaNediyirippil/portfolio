@@ -1,11 +1,33 @@
 import { useEffect, useRef } from 'react';
 
 const FRAME_COUNT = 238;
-const framePath = (i) => `/frames/frame-${String(i + 1).padStart(3, '0')}.webp`;
 
-// The source frames are 720x1280 with black bars baked in top and bottom.
-// Only this region is real picture (a 3:4 crop), so that's all we draw.
-const CROP = { x: 0, y: 161, w: 720, h: 958 };
+// Desktop frames are 720x1280 with black bars baked in top and bottom; only this
+// region is real picture (a 3:4 crop), so that's all we draw. Phones get a
+// pre-cropped 540px set (scripts/prepare-frames.mjs): half the download and a
+// fraction of the memory, which is what keeps scrubbing reliable on mobile.
+const SOURCES = {
+  desktop: { dir: 'frames', crop: { x: 0, y: 161, w: 720, h: 958 } },
+  mobile: { dir: 'frames-mobile', crop: { x: 0, y: 0, w: 540, h: 719 } },
+};
+
+// Load frames coarse-to-fine (every 32nd, then every 16th, ... then the rest) so
+// the whole scroll range has a close frame within the first few requests,
+// instead of loading 1..238 in order and leaving the end of the page blank.
+const loadOrder = (count) => {
+  // First and last frames first: the two ends of the page.
+  const order = [0, count - 1];
+  const seen = new Set(order);
+  for (let step = 32; step >= 1; step /= 2) {
+    for (let i = 0; i < count; i += step) {
+      if (!seen.has(i)) {
+        seen.add(i);
+        order.push(i);
+      }
+    }
+  }
+  return order;
+};
 
 // How quickly the displayed frame catches up with the scroll position.
 // Lower = silkier / more inertia, higher = more direct.
@@ -33,6 +55,12 @@ export default function ScrollSequence() {
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    const small = window.matchMedia('(max-width: 900px)').matches;
+    // Touch devices (phones, tablets) have tight memory: let the browser decode
+    // frames on demand instead of forcing all 238 bitmaps to stay decoded.
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    const { dir, crop: CROP } = small ? SOURCES.mobile : SOURCES.desktop;
+    const framePath = (i) => `/${dir}/frame-${String(i + 1).padStart(3, '0')}.webp`;
     const ctx = canvas.getContext('2d', { alpha: false });
     const images = new Array(FRAME_COUNT);
     let disposed = false;
@@ -79,11 +107,18 @@ export default function ScrollSequence() {
       m.fillRect(0, 0, w, h);
     };
 
-    // Size the canvas to the screen's pixel density and lay out the frame.
+    // Size the canvas bitmap to its real on-screen size (CSS: 100% x 100lvh).
+    // Using the element's size rather than window.innerHeight matters on phones:
+    // innerHeight changes every time the address bar shows or hides while
+    // scrolling, which used to resize (and clear) the canvas mid-scroll and
+    // stretch the picture. 100lvh stays put, so this only reruns on real changes.
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(window.innerWidth * dpr);
-      canvas.height = Math.round(window.innerHeight * dpr);
+      const w = Math.round(canvas.clientWidth * dpr);
+      const h = Math.round(canvas.clientHeight * dpr);
+      if (!w || !h || (w === canvas.width && h === canvas.height)) return;
+      canvas.width = w;
+      canvas.height = h;
 
       const scale = Math.min(canvas.width / CROP.w, canvas.height / CROP.h); // contain-fit
       layout.w = Math.round(CROP.w * scale);
@@ -145,52 +180,56 @@ export default function ScrollSequence() {
       target = progress * (FRAME_COUNT - 1);
     };
 
-    const tick = () => {
-      current += (target - current) * EASE;
+    let last = performance.now();
+    const tick = (now) => {
+      // Frame-rate independent easing, so 60Hz and 120Hz phones feel the same.
+      const dt = Math.min((now - last) / (1000 / 60), 4);
+      last = now;
+      current += (target - current) * (1 - Math.pow(1 - EASE, dt));
       if (Math.abs(target - current) < 0.01) current = target;
       const index = Math.round(current);
       if (index !== drawn) draw(index);
       rafId = requestAnimationFrame(tick);
     };
 
-    for (let i = 0; i < FRAME_COUNT; i++) {
+    const onFrameReady = (i, img) => {
+      if (disposed) return;
+      images[i] = img;
+      // Repaint if this frame is closer to what should be on screen.
+      if (Math.abs(i - Math.round(current)) <= Math.abs(drawn - Math.round(current))) drawn = -1;
+    };
+
+    for (const i of loadOrder(FRAME_COUNT)) {
       const img = new Image();
       img.decoding = 'async';
+      if (touch) img.onload = () => onFrameReady(i, img);
       img.src = framePath(i);
-      img
-        .decode()
-        .then(() => {
-          if (disposed) return;
-          images[i] = img;
-          // Repaint if this frame is closer to what should be on screen.
-          if (Math.abs(i - Math.round(current)) <= Math.abs(drawn - Math.round(current))) drawn = -1;
-        })
-        .catch(() => {});
+      if (!touch) img.decode().then(() => onFrameReady(i, img), () => {});
     }
 
     resize();
     updateTarget();
     current = target;
 
-    const onResize = () => {
-      resize();
-      updateTarget();
-    };
+    // Canvas size changes (rotation, window resize) -> new bitmap size.
+    const canvasRo = new ResizeObserver(resize);
+    canvasRo.observe(canvas);
 
     // Page height can change after fonts/content settle — keep progress accurate.
     const ro = new ResizeObserver(updateTarget);
     ro.observe(document.body);
 
     window.addEventListener('scroll', updateTarget, { passive: true });
-    window.addEventListener('resize', onResize);
+    window.addEventListener('resize', updateTarget);
     rafId = requestAnimationFrame(tick);
 
     return () => {
       disposed = true;
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      canvasRo.disconnect();
       window.removeEventListener('scroll', updateTarget);
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', updateTarget);
     };
   }, []);
 

@@ -1,3 +1,4 @@
+import { FaGithub } from 'react-icons/fa';
 import { LuUser, LuGraduationCap, LuAward, LuBadgeCheck, LuMapPin, LuBriefcase, LuMail } from 'react-icons/lu';
 import { profile, education, awards, certifications } from '../data.js';
 import SectionHead from './SectionHead.jsx';
@@ -18,13 +19,19 @@ export default function About() {
 
               <ul className="facts">
                 <li>
-                  <LuBriefcase /> Software Engineer at Cloudstack Automation
+                  <LuBriefcase /> Frontend Developer at Cloudstack Automation
                 </li>
                 <li>
                   <LuMapPin /> {profile.location}
                 </li>
                 <li>
                   <LuMail /> <EmailLink>{profile.email}</EmailLink>
+                </li>
+                <li>
+                  <FaGithub />{' '}
+                  <a href={profile.github} target="_blank" rel="noreferrer">
+                    {profile.githubLabel}
+                  </a>
                 </li>
               </ul>
             </div>
@@ -49,9 +56,13 @@ export default function About() {
                   <h3 className="mini-title">
                     <LuAward /> Awards
                   </h3>
-                  <ul className="chips">
+                  <ul className="awards">
                     {awards.map((a) => (
-                      <li key={a}>{a}</li>
+                      <li key={a.title} className="card award">
+                        <b>{a.title}</b>
+                        <span className="award__org">{a.org}</span>
+                        <span>{a.note}</span>
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -59,9 +70,14 @@ export default function About() {
                   <h3 className="mini-title">
                     <LuBadgeCheck /> Certifications
                   </h3>
-                  <ul className="chips">
+                  <ul className="awards">
                     {certifications.map((c) => (
-                      <li key={c}>{c}</li>
+                      <li key={c.title} className="card award">
+                        <b>{c.title}</b>
+                        <span className="award__org">
+                          {c.issuer} · {c.date}
+                        </span>
+                      </li>
                     ))}
                   </ul>
                 </div>

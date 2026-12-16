@@ -6,24 +6,26 @@ import {
   SiTailwindcss,
   SiSass,
 } from 'react-icons/si';
-import { FaLinkedinIn } from 'react-icons/fa';
+import { FaLinkedinIn, FaGithub } from 'react-icons/fa';
 import { LuBriefcase, LuLayers, LuAward, LuGraduationCap, LuMail, LuPhone } from 'react-icons/lu';
 
 export const profile = {
   name: 'Megha N J',
   firstName: 'Megha',
-  role: 'Software Engineer | Frontend Development',
+  role: 'Software Engineer | Frontend Development (Angular · React)',
   location: 'Thrissur, Kerala, India',
   tagline:
-    'I build responsive, production-ready interfaces in Angular and React, taking features from Figma design through API integration to completion.',
+    'I build production frontends in Angular and React, owning features end to end, from Figma design to a fully integrated, working UI.',
   summary: [
-    'Software Engineer with 2.5 years of frontend development experience at Cloudstack Automation Private Limited, building production features in Angular and React for campaign, automation and workflow orchestration products.',
-    'I independently own features from implementation through completion: turning Figma designs into responsive interfaces, integrating backend APIs in close collaboration with the backend team, and maintaining existing functionality. I enjoy building complex, interactive interfaces with form validation, state handling and AI-powered functionality.',
+    'Software Engineer with 2.6 years of experience building production frontends in Angular and React for campaign automation and workflow orchestration products at Cloudstack Automation Private Limited.',
+    'I am known for owning features end to end, from Figma design to fully integrated, working UI, and for close collaboration with backend teams. I have delivered AI-powered features, interactive workflow interfaces and complex validation logic, and was recognised with the Collaboration Champion and Tech Catalyst awards.',
   ],
-  email: 'njmegha00@gmail.com',
+  email: 'meghadev00@gmail.com',
   phone: '+91 9605470949',
   linkedin: 'https://www.linkedin.com/in/megha-nj-contact',
   linkedinLabel: 'linkedin.com/in/megha-nj-contact',
+  github: 'https://github.com/MeghaNediyirippil',
+  githubLabel: 'github.com/MeghaNediyirippil',
 };
 
 export const navLinks = [
@@ -36,7 +38,7 @@ export const navLinks = [
 ];
 
 export const stats = [
-  { value: '2.5+', label: 'Years Experience', icon: LuBriefcase },
+  { value: '2.6+', label: 'Years Experience', icon: LuBriefcase },
   { value: '3', label: 'Production Products', icon: LuLayers },
   { value: '2', label: 'Awards & Recognition', icon: LuAward },
   { value: 'MCA', label: 'Master of Computer Application', icon: LuGraduationCap },
@@ -44,6 +46,7 @@ export const stats = [
 
 export const socials = [
   { label: 'LinkedIn', href: profile.linkedin, icon: FaLinkedinIn, external: true },
+  { label: 'GitHub', href: profile.github, icon: FaGithub, external: true },
   { label: 'Email', email: true, icon: LuMail },
   { label: 'Phone', href: `tel:${profile.phone.replace(/\s/g, '')}`, icon: LuPhone },
 ];
@@ -51,54 +54,63 @@ export const socials = [
 // Core stack shown as cards (all used in production at Cloudstack).
 export const coreSkills = [
   { name: 'Angular', group: 'Framework', note: 'We-Connect', icon: SiAngular },
-  { name: 'React.js', group: 'Library', note: 'Lead Engine', icon: SiReact },
+  { name: 'React.js', group: 'Library', note: 'Orchestrator · We-Link', icon: SiReact },
   { name: 'TypeScript', group: 'Language', note: 'Production', icon: SiTypescript },
   { name: 'JavaScript', group: 'Language', note: 'Production', icon: SiJavascript },
-  { name: 'Tailwind CSS', group: 'Styling', note: 'Production', icon: SiTailwindcss },
+  { name: 'Tailwind CSS', group: 'Styling', note: 'Design systems', icon: SiTailwindcss },
   { name: 'SCSS', group: 'Styling', note: 'Production', icon: SiSass },
 ];
 
 // Everything else from the resume, grouped.
 export const skillGroups = [
-  { title: 'Frameworks & Libraries', items: ['Angular', 'React.js', 'Redux Toolkit'] },
-  { title: 'Languages', items: ['JavaScript', 'TypeScript', 'HTML5', 'Python'] },
+  {
+    title: 'Frameworks & Libraries',
+    items: ['Angular', 'React.js', 'Redux Toolkit', 'React Flow', 'Radix UI', 'Chart.js'],
+  },
+  { title: 'Languages', items: ['JavaScript', 'TypeScript', 'HTML5', 'CSS3'] },
   {
     title: 'Styling & UI',
-    items: ['SCSS', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'MDBootstrap', 'React Bootstrap', 'Responsive Design'],
+    items: ['SCSS', 'Tailwind CSS', 'Bootstrap', 'Light/Dark Theming', 'Responsive Design'],
   },
-  { title: 'API Integration', items: ['REST API Integration'] },
+  { title: 'APIs & Integrations', items: ['REST APIs'] },
   {
-    title: 'Practices',
-    items: ['Figma-to-UI Implementation', 'Form Validation', 'Reusable UI Components', 'Debugging & Feature Maintenance'],
+    title: 'Architecture & Practices',
+    items: [
+      'Micro-frontends (Module Federation)',
+      'API Caching',
+      'Figma-to-UI',
+      'Form Validation',
+      'Reusable Components',
+    ],
   },
   { title: 'AI Tools', items: ['ChatGPT', 'Claude', 'Antigravity'] },
-  { title: 'Tools', items: ['Git', 'VS Code', 'Vite'] },
+  { title: 'Tools', items: ['Git', 'GitLab', 'Figma', 'VS Code', 'Vite'] },
 ];
 
+// Points are either plain strings or [label, text] pairs (label shown in bold).
 export const experience = [
   {
-    role: 'Software Engineer',
+    role: 'Software Engineer / Frontend Developer',
     company: 'Cloudstack Automation Private Limited',
-    duration: '2.5 Years',
+    duration: 'June 2024 – Present',
     current: true,
-    tags: ['We-Connect · Angular', 'Lead Engine / Orchestrator · React', 'We-Link'],
+    tags: ['We-Connect · Angular', 'Orchestrator · React', 'We-Link · React'],
     points: [
-      'Own frontend feature development independently from implementation through completion across three products: We-Connect (Angular), Lead Engine / Orchestrator (React) and We-Link.',
-      'Translate Figma designs into responsive user interfaces using Angular with Bootstrap and SCSS, and React with Tailwind CSS.',
-      'Integrate backend REST APIs and collaborate directly with backend developers to connect frontend features with backend services.',
-      'Build complex, interactive interfaces with form validation, save-state handling and client-side validation logic.',
-      'Develop and maintain core application modules, including AI-powered functionality.',
-      'Implement reusable UI functionality, debug and fix issues, and improve user experience across existing features.',
+      ['Frontend development', 'Develop and maintain frontend features using Angular, TypeScript, Bootstrap, SCSS, HTML and CSS.'],
+      ['Design to code', 'Convert Figma designs into responsive, user-friendly interfaces.'],
+      ['API integration', 'Integrate REST APIs and collaborate with backend developers to deliver application features.'],
+      ['Independent ownership', 'Independently build frontend modules, UI enhancements and new functionality.'],
+      ['Quality assurance', 'Perform functional testing, debugging, UI validation and regression testing before production releases.'],
+      ['Cross-functional delivery', 'Collaborate with cross-functional teams to troubleshoot issues and ship features across development, staging and production environments.'],
     ],
   },
   {
     role: 'MEA(R)N Full Stack Web Development Intern',
     company: 'Luminar Technolab',
     duration: '3 Months',
-    tags: ['React.js', 'Angular', 'Node.js', 'Express.js', 'MongoDB'],
+    tags: ['React.js', 'Angular', 'Node.js', 'Express.js', 'MongoDB', 'Git'],
     points: [
-      'Built web applications using React.js and Angular with HTML5, CSS3, Tailwind CSS, MDBootstrap and React Bootstrap.',
-      'Developed RESTful APIs with Node.js and Express.js, used MongoDB and Mongoose for CRUD operations and schema design, and managed code with Git.',
+      'Built full stack web applications with React.js, Angular, Node.js, Express.js and MongoDB, using Git for version control.',
     ],
   },
 ];
@@ -106,34 +118,47 @@ export const experience = [
 export const projects = [
   {
     title: 'We-Connect',
-    overview: 'Angular platform for campaign management and automation.',
+    kind: 'LinkedIn automation, email automation & lead generation platform',
+    overview:
+      'Cloud-based platform that helps sales, marketing and recruiting teams run LinkedIn and email outreach campaigns, AI-assisted messaging and multi-channel sequences from a single dashboard.',
     points: [
-      'Delivered new features end to end, from implementation through completion.',
-      'Built responsive interfaces from Figma designs using Bootstrap and SCSS.',
-      'Developed core campaign and automation modules, including AI-powered functionality.',
+      ['Core modules', 'Built and enhanced Contacts, Inbox, Campaign Management, Campaign Overview and AI Business Snapshot.'],
+      ['Multi-Sender', 'Sender account management, account selection, daily action limits and sender-based campaign filtering.'],
+      ['White Label', 'Customization with dynamic company branding and UI configuration.'],
+      ['UI redesign & theming', 'Application-wide redesign, navigation and settings improvements, plus light and dark mode.'],
     ],
-    tags: ['Angular', 'TypeScript', 'Bootstrap', 'SCSS', 'REST APIs'],
+    tags: ['Angular', 'TypeScript', 'Bootstrap', 'SCSS'],
     thumb: 'campaign',
   },
   {
     title: 'Lead Engine / Orchestrator',
-    overview: 'React application for designing and orchestrating campaign workflows.',
+    kind: 'Visual campaign flow builder',
+    metric: '58% better performance & usability',
+    overview:
+      'Drag-and-drop flow builder for creating and running LinkedIn automation campaigns, delivered as an independently deployed micro-frontend inside the We-Connect platform.',
     points: [
-      'Built interactive workflow interfaces and configuration panels.',
-      'Implemented form validation, save-state handling and checks that block incomplete or invalid configurations.',
-      'Integrated backend APIs and contributed to AI-assisted functionality.',
+      ['Campaign canvas builder', 'Drag-and-drop canvas with React Flow and React DnD on React 19, TypeScript and Vite 7.'],
+      ['Micro-frontend architecture', 'Shipped as a Module Federation micro-frontend inside We-Connect, built and deployed independently.'],
+      ['Performance & usability', 'Improved usability and performance by 58%, including API caching with TanStack Query.'],
+      ['Design system', 'Reusable component library on Tailwind CSS 4 with light and dark themes.'],
+      ['Smart validation', 'Checks that block invalid connections and incomplete configurations before save.'],
     ],
-    tags: ['React', 'Tailwind CSS', 'REST APIs'],
+    tags: ['React 19', 'TypeScript', 'Vite 7', 'React Flow', 'React DnD', 'TanStack Query', 'Tailwind CSS 4'],
     thumb: 'workflow',
   },
   {
     title: 'We-Link',
-    overview: 'Frontend development focused on billing-related functionality and new feature interfaces.',
+    kind: 'LinkedIn API analytics platform',
+    metric: '30% user growth · Launched on Product Hunt',
+    overview:
+      'LinkedIn API analytics dashboard with real-time updates, webhook management and subscription billing, launched on Product Hunt.',
     points: [
-      'Developed user interfaces for billing-related functionality and new features.',
-      'Implemented frontend improvements and feature-related UI changes.',
+      ['Analytics dashboard', 'Chart.js visualizations, dynamic lists, webhook management and real-time updates via Socket.IO.'],
+      ['Billing', 'Integrated Stripe subscription billing.'],
+      ['Accessible component system', 'Accessible, reusable components with Radix UI and Tailwind CSS.'],
+      ['Growth', 'Helped grow the user base by 30% and launch the product on Product Hunt.'],
     ],
-    tags: ['Frontend', 'Billing UI'],
+    tags: ['React', 'Redux', 'Chart.js', 'Socket.IO', 'Stripe', 'Radix UI', 'Tailwind CSS'],
     thumb: 'billing',
   },
 ];
@@ -153,6 +178,19 @@ export const education = [
   },
 ];
 
-export const awards = ['Collaboration Champion', 'Tech Catalyst Award'];
+export const awards = [
+  {
+    title: 'Collaboration Champion',
+    org: 'Cloudstack Automation',
+    note: 'For working seamlessly with every team member and adapting quickly to new teams across project changes.',
+  },
+  {
+    title: 'Tech Catalyst Award',
+    org: 'Cloudstack Automation',
+    note: 'For switching rapidly between Angular and React to deliver across different projects.',
+  },
+];
 
-export const certifications = ['MEA(R)N Full Stack Web Development', 'Python'];
+export const certifications = [
+  { title: 'MEA(R)N Full Stack Web Development', issuer: 'Luminar Technolab', date: 'November 2023' },
+];

@@ -651,7 +651,6 @@ svg {
 
 .about__lists {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
 
@@ -785,9 +784,10 @@ svg {
 }
 
 .project__overview {
-  margin: 0 4px 12px;
-  font-size: 13.5px;
-  color: var(--accent);
+  margin: 0 4px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
 .project__points {
@@ -1352,4 +1352,56 @@ svg {
   margin-left: -5px;
   border: 5px solid transparent;
   border-top-color: var(--accent);
+}
+
+/* Resume details: labelled points, project subtitle and metric, award cards */
+
+.job__points b,
+.project__points b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.project__kind {
+  margin: 0 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.project__metric {
+  align-self: flex-start;
+  margin: 0 4px 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(141, 187, 63, 0.12);
+  border: 1px solid rgba(181, 214, 106, 0.35);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #b5d66a;
+}
+
+.awards {
+  display: grid;
+  gap: 10px;
+}
+
+.award {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #ddd6c1;
+}
+
+.award b {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.award__org {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
 }

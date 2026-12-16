@@ -1,6 +1,7 @@
 import { LuBriefcaseBusiness, LuCalendar } from 'react-icons/lu';
 import { experience } from '../data.js';
 import SectionHead from './SectionHead.jsx';
+import Point, { pointKey } from './Point.jsx';
 
 export default function Experience() {
   return (
@@ -26,7 +27,7 @@ export default function Experience() {
 
                   <ul className="job__points">
                     {job.points.map((p) => (
-                      <li key={p.slice(0, 24)}>{p}</li>
+                      <Point key={pointKey(p)} value={p} />
                     ))}
                   </ul>
 
