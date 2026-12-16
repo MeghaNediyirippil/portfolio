@@ -119,6 +119,7 @@ export const projects = [
   {
     title: 'We-Connect',
     kind: 'LinkedIn automation, email automation & lead generation platform',
+    metric: '75% faster · Better performance & usability',
     overview:
       'Cloud-based platform that helps sales, marketing and recruiting teams run LinkedIn and email outreach campaigns, AI-assisted messaging and multi-channel sequences from a single dashboard.',
     points: [
@@ -126,6 +127,7 @@ export const projects = [
       ['Multi-Sender', 'Sender account management, account selection, daily action limits and sender-based campaign filtering.'],
       ['White Label', 'Customization with dynamic company branding and UI configuration.'],
       ['UI redesign & theming', 'Application-wide redesign, navigation and settings improvements, plus light and dark mode.'],
+      ['Performance & usability', 'Made the app 75% faster, improving overall performance and usability.'],
     ],
     tags: ['Angular', 'TypeScript', 'Bootstrap', 'SCSS'],
     thumb: 'campaign',

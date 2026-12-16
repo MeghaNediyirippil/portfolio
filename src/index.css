@@ -1405,3 +1405,38 @@ svg {
   font-weight: 600;
   color: var(--accent);
 }
+
+/* ---------- Mobile: scroll inside #root ----------
+   Phone browsers hide their address bar on the first scroll of the page, which
+   slides everything fixed to the top (the animation canvas) up by the bar's
+   height before the frames start changing. Scrolling inside #root instead of
+   the document keeps the bar in place, so the canvas never moves.
+   #root is 1px short of the screen on purpose: Chrome treats a scroller that
+   exactly fills the viewport as the page itself and would hide the bar again.
+   ScrollSequence.jsx detects this (overflow-y: auto on #root). */
+@media (max-width: 900px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  #root {
+    height: calc(100% - 1px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  .sequence-canvas {
+    height: 100%;
+  }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  #root {
+    scroll-behavior: auto;
+  }
+}

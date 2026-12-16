@@ -116,7 +116,10 @@ export default function ScrollSequence() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.round(canvas.clientWidth * dpr);
       const h = Math.round(canvas.clientHeight * dpr);
-      if (!w || !h || (w === canvas.width && h === canvas.height)) return;
+      // Compare with what *this* effect laid out (layout.w is 0 until the first
+      // run), not canvas.width: in dev, React StrictMode mounts the effect twice
+      // and the canvas is already sized from the first mount.
+      if (!w || !h || (layout.w && w === canvas.width && h === canvas.height)) return;
       canvas.width = w;
       canvas.height = h;
 
@@ -174,10 +177,26 @@ export default function ScrollSequence() {
       drawn = index;
     };
 
+    // On phones the page scrolls inside #root instead of the window (see the
+    // "Mobile: scroll inside #root" block in index.css), so the browser never
+    // collapses its address bar, which used to drag the fixed canvas upward on
+    // the first swipe. Read whichever one is actually scrolling.
+    const root = document.getElementById('root');
+    const rootScrolls = () => getComputedStyle(root).overflowY === 'auto';
+    let useRoot = rootScrolls();
+
     const updateTarget = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      const y = useRoot ? root.scrollTop : window.scrollY;
+      const max = useRoot
+        ? root.scrollHeight - root.clientHeight
+        : document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0;
       target = progress * (FRAME_COUNT - 1);
+    };
+
+    const onResize = () => {
+      useRoot = rootScrolls();
+      updateTarget();
     };
 
     let last = performance.now();
@@ -218,9 +237,11 @@ export default function ScrollSequence() {
     // Page height can change after fonts/content settle — keep progress accurate.
     const ro = new ResizeObserver(updateTarget);
     ro.observe(document.body);
+    for (const child of root.children) ro.observe(child);
 
     window.addEventListener('scroll', updateTarget, { passive: true });
-    window.addEventListener('resize', updateTarget);
+    root.addEventListener('scroll', updateTarget, { passive: true });
+    window.addEventListener('resize', onResize);
     rafId = requestAnimationFrame(tick);
 
     return () => {
@@ -229,7 +250,8 @@ export default function ScrollSequence() {
       ro.disconnect();
       canvasRo.disconnect();
       window.removeEventListener('scroll', updateTarget);
-      window.removeEventListener('resize', updateTarget);
+      root.removeEventListener('scroll', updateTarget);
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 
