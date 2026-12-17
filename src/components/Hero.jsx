@@ -26,7 +26,15 @@ export default function Hero() {
             <a href="#projects" className="btn btn--primary">
               View My Work <LuArrowUpRight />
             </a>
-            <a href="/cv.pdf" className="btn btn--ghost" download="Megha_NJ_Resume.pdf">
+            {/* Opens in a new tab as well as downloading: in-app browsers (LinkedIn,
+                Instagram, WhatsApp) ignore download links but can show the PDF. */}
+            <a
+              href="/Megha_NJ_Resume.pdf"
+              className="btn btn--ghost"
+              download="Megha_NJ_Resume.pdf"
+              target="_blank"
+              rel="noopener"
+            >
               Download CV <LuDownload />
             </a>
           </div>
